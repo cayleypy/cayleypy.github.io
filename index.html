@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CayleyPy — the project</title>
+<meta name="description" content="CayleyPy: an open-source project applying machine learning to extremely large graphs — code, papers, seminar, Kaggle benchmarks and scientific advisory board.">
+<link rel="canonical" href="https://cayleypy.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CayleyPy">
+<meta property="og:title" content="CayleyPy — exploring math with AI and Python">
+<meta property="og:description" content="An open-source Python library that uses AI methods to explore extremely large Cayley graphs, with papers, a seminar, Kaggle benchmarks and a scientific advisory board.">
+<meta property="og:url" content="https://cayleypy.github.io/">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    --navy:#011B3A;
+    --navy-card:#0a2a52;
+    --navy-line:#1b3f6b;
+    --gold:#d8a94a;
+    --ink:#eef2f7;
+    --muted:#a8b7cb;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--navy);color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:56px 24px 72px}
+
+  header{text-align:center;margin-bottom:12px}
+  .kicker{
+    font-size:clamp(34px,5.6vw,56px);line-height:1.05;
+    letter-spacing:.01em;font-weight:700;
+    color:var(--gold);margin:0 0 6px
+  }
+  h1{
+    font-size:clamp(21px,3.1vw,30px);line-height:1.2;margin:0 0 18px;
+    font-weight:550;letter-spacing:.02em;color:var(--ink)
+  }
+  .rule{width:120px;height:3px;background:var(--gold);margin:0 auto 22px;border-radius:2px}
+
+  .lede{
+    max-width:680px;margin:0 auto 42px;text-align:center;
+    color:var(--ink);font-size:18px
+  }
+
+  /* table of contents */
+  nav.toc{
+    background:var(--navy-card);border:1px solid var(--navy-line);
+    border-radius:14px;padding:22px 26px;margin:0 0 52px;
+  }
+  nav.toc h2{
+    font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gold);margin:0 0 14px;font-weight:700
+  }
+  nav.toc ol{margin:0;padding-left:22px}
+  nav.toc li{margin:7px 0}
+  nav.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+  nav.toc a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+
+  section{margin:0 0 46px;scroll-margin-top:20px}
+  section h2{
+    font-size:21px;font-weight:650;margin:0 0 6px;color:var(--ink)
+  }
+  h3.sub{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:18px 0 10px;font-weight:700}
+  section h2 .num{color:var(--gold);margin-right:10px}
+  section .underline{width:56px;height:2px;background:var(--gold);margin:0 0 16px;border-radius:2px}
+  p{margin:0 0 14px}
+  a{color:var(--gold)}
+  a:hover{color:#f0c979}
+
+  ul.plain{list-style:none;margin:0;padding:0}
+  ul.plain li{
+    background:var(--navy-card);border:1px solid var(--navy-line);
+    border-radius:10px;padding:14px 18px;margin:0 0 10px
+  }
+  .meta{color:var(--muted);font-size:13.5px;display:block;margin-top:3px}
+  .tag{
+    display:inline-block;margin:0 8px 6px 0;padding:2px 10px;
+    background:var(--gold);color:#07213f;border-radius:999px;
+    font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    vertical-align:middle
+  }
+  .btn{
+    display:inline-block;margin:4px 8px 4px 0;padding:8px 16px;
+    border:1px solid var(--navy-line);border-radius:999px;
+    color:var(--ink);text-decoration:none;font-size:14px
+  }
+  .btn:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 0}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--navy-line)}
+  th{color:var(--gold);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  td.size{color:var(--muted);white-space:nowrap}
+
+  footer{
+    margin-top:50px;padding-top:20px;border-top:1px solid var(--navy-line);
+    color:#8699b2;font-size:12.5px;text-align:center
+  }
+  @media (max-width:520px){
+    .wrap{padding:40px 18px 56px}
+    th,td{padding:8px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="kicker">CayleyPy</p>
+    <h1>Exploring math with AI and Python</h1>
+    <div class="rule"></div>
+  </header>
+
+  <div class="lede">
+    <p>
+      CayleyPy is an open-source Python library that uses AI methods to
+      explore extremely large Cayley graphs. Around it we have built a wider
+      research project, with papers, a seminar and Kaggle benchmarks.
+    </p>
+    <p>
+      Its most ambitious goal is <strong>AI-holography</strong>: a new duality
+      in mathematics that could lead to more effective AI methods grounded in
+      mathematics and mathematical physics. CayleyPy is a crowd-sourced
+      project and is
+      <a href="https://mathoverflow.net/a/501815/10446">actively seeking
+      collaborators</a>. Its scientific advisory board includes two Fields
+      Medallists.
+    </p>
+  </div>
+
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#about">Brief info on the project</a></li>
+      <li><a href="#code">Code and documentation</a></li>
+      <li><a href="#board">Scientific advisory board</a></li>
+      <li><a href="#seminar">Seminar and YouTube channel</a></li>
+      <li><a href="#polymath">&ldquo;Polymath&rdquo;-style project with agents and humans</a></li>
+      <li><a href="#papers">Papers</a></li>
+      <li><a href="#talks">Talks and informal presentations</a></li>
+      <li><a href="#kaggle">Kaggle benchmarks</a></li>
+      <li><a href="#join">Get involved</a></li>
+    </ol>
+  </nav>
+
+  <section id="about">
+    <h2><span class="num">1</span>Brief info on the project</h2>
+    <div class="underline"></div>
+    <p>
+      Extremely large graphs — googol-sized and beyond — cannot be built or
+      stored by standard means. They arise naturally as state-transition
+      graphs: positions in a game joined by legal moves, configurations of a
+      Rubik's cube joined by single turns, permutations joined by generators.
+      The cleanest mathematical examples are Cayley graphs and Schreier coset
+      graphs, and these are where CayleyPy begins.
+    </p>
+    <p>
+      The library provides machine-learning and reinforcement-learning
+      pathfinding, beam search, efficient BFS on small subgraphs, random-walk
+      generation, growth and diameter estimation, running on CPU, GPU and TPU,
+      with more to be added in future. The mathematical targets
+      include growth functions, word-metric approximation and mixing times for
+      random walks; the practical ones include solving large permutation
+      puzzles optimally.
+    </p>
+    <p>
+      Building on multiple experiments made with CayleyPy, an ambitious
+      research programme emerged — AI-holography. It aims to approach the key
+      question in AI — the construction of &ldquo;good embeddings&rdquo; — as a
+      sort of holographic duality grounded in ideas of string theory (the
+      AdS/CFT correspondence). The &ldquo;complexity = volume&rdquo; principle
+      serves as a guarantee that the embeddings obtained are optimal. The
+      quasi-polynomiality conjecture for diameters and word metrics appears as
+      the first manifestation of, and support for, that principle.
+    </p>
+  </section>
+
+  <section id="code">
+    <h2><span class="num">2</span>Code and documentation</h2>
+    <div class="underline"></div>
+    <p>
+      The library is developed in the open on GitHub. Its documentation is
+      generated from the library's source and published as a separate site.
+    </p>
+    <p>
+      <a class="btn" href="https://github.com/cayleypy/cayleypy">GitHub repository</a>
+      <a class="btn" href="https://cayleypy.github.io/cayleypy-docs/">Documentation</a>
+    </p>
+  </section>
+
+  <section id="board">
+    <h2><span class="num">3</span>Scientific advisory board</h2>
+    <div class="underline"></div>
+    <p>
+      The project is advised by a board of six mathematicians and physicists,
+      <strong>among them two Fields Medallists</strong> — Maxim Kontsevich
+      (1998) and Stanislav Smirnov (2010) — together with Michael R. Douglas,
+      Jordan Ellenberg, Yan Soibelman and Geordie Williamson.
+    </p>
+    <p>
+      <a class="btn" href="https://cayleypy.github.io/scientific-advisory-board/">Meet the advisory board</a>
+    </p>
+  </section>
+
+  <section id="seminar">
+    <h2><span class="num">4</span>Seminar and YouTube channel</h2>
+    <div class="underline"></div>
+    <p>
+      The seminar <em>Quantum Mathematics and Artificial Intelligence</em> is
+      led by Prof. Yan Soibelman (Department of Mathematics, Kansas State
+      University) together with the CayleyPy team. Talks are recorded and
+      published on the seminar's YouTube channel.
+    </p>
+    <p>
+      <a class="btn" href="https://cayleypy.github.io/cayleypy-seminars/">Seminar website</a>
+      <a class="btn" href="https://www.youtube.com/@MCPseminar">YouTube channel</a>
+    </p>
+  </section>
+
+  <section id="polymath">
+    <h2><span class="num">5</span>&ldquo;Polymath&rdquo;-style project with agents and humans</h2>
+    <div class="underline"></div>
+    <p>
+      A collaborative project in which humans and AI agents work together to
+      advance research problems. We started with the Cayley graph defined by
+      Elvira Strasser Rapaport in 1959 — beautiful and simple, yet still full
+      of unknown mysteries.
+    </p>
+    <p>
+      <a class="btn" href="https://dlgt.io/rooms/cayley/">Join the Cayley room</a>
+    </p>
+  </section>
+
+  <section id="papers">
+    <h2><span class="num">6</span>Papers</h2>
+    <div class="underline"></div>
+    <h3 class="sub">Main CayleyPy papers</h3>
+    <ul class="plain">
+      <li>
+        <span class="tag">1 · Cube</span><a href="https://arxiv.org/abs/2502.13266">A Machine Learning Approach That Beats Large Rubik's Cubes</a>
+        <span class="meta">A. Chervov, K. Khoruzhii, N. Bukhal et al. — arXiv:2502.13266, February 2025</span>
+        <span class="meta">Presented at <a href="https://neurips.cc/virtual/2025/poster/120075">NeurIPS 2025</a></span>
+      </li>
+      <li>
+        <span class="tag">2 · RL</span><a href="https://arxiv.org/abs/2502.18663">CayleyPy RL: Pathfinding and Reinforcement Learning on Cayley Graphs</a>
+        <span class="meta">A. Chervov, M. Obozov, A. Soibelman et al. — arXiv:2502.18663, February 2025</span>
+        <span class="meta">Published in <a href="https://doi.org/10.4310/ATMP.260413005111">Advances in Theoretical and Mathematical Physics</a> 30(1), 211&ndash;269, 2026</span>
+      </li>
+      <li>
+        <span class="tag">3 · Growth</span><a href="https://arxiv.org/abs/2509.19162">CayleyPy Growth: Efficient growth computations and hundreds of new conjectures on Cayley graphs (brief version)</a>
+        <span class="meta">A. Chervov, D. Fedoriaka, E. Konstantinova et al. — arXiv:2509.19162, September 2025</span>
+        <span class="meta">In the proceedings of the <a href="https://neurips.cc/virtual/2025/loc/san-diego/131055">MATH-AI workshop at NeurIPS 2025</a></span>
+      </li>
+      <li>
+        <span class="tag">4 · Holography</span><a href="https://arxiv.org/abs/2603.22195">CayleyPy-4: AI-Holography. Towards analogs of holographic string dualities for AI tasks</a>
+        <span class="meta">A. Chervov, F. Levkovich-Maslyuk, A. Smolensky et al. — arXiv:2603.22195, March 2026</span>
+      </li>
+    </ul>
+
+    <h3 class="sub">Exact diameters of the LRX and LX Cayley graphs</h3>
+    <ul class="plain">
+      <li>
+        <a href="https://hexagonmath.org/abs/2611.00333v1">The exact diameter of the symmetric group S<sub>n</sub> with LRX generators</a>
+        <span class="meta">S. Uskov, A. Chervov, F. Levkovich-Maslyuk, I. Litvak, A. Smolensky, A. Soibelman, D. Taha — hexagon:2611.00333, November 2026. Settles the conjectured diameter n(n&minus;1)/2, with a Lean 4 formalization.</span>
+      </li>
+      <li>
+        <a href="https://hexagonmath.org/abs/2611.00039v1">Exact diameter of the symmetric group with LX generators</a>
+        <span class="meta">S. Uskov, A. Chervov, F. Levkovich-Maslyuk, I. Litvak, A. Smolensky, A. Soibelman — hexagon:2611.00039, November 2026. Resolves a question going back to the 1960s; AI-assisted proof with a Lean 4 formalization.</span>
+      </li>
+    </ul>
+
+    <h3 class="sub">Further papers by the team</h3>
+    <ul class="plain">
+      <li>
+        <a href="https://arxiv.org/abs/2601.08715">A Lower Bound for the Diameter of Cayley Graph of the Symmetric Group S<sub>n</sub> Generated by (12), (12&hellip;n), (1n&hellip;2)</a>
+        <span class="meta">Grigorii Antiufeev — arXiv:2601.08715, January 2026. Lower bound for the LRX generators.</span>
+      </li>
+      <li>
+        <a href="https://arxiv.org/abs/2607.13219">CayleyR: Solving the TopSpin puzzle via cycle intersection</a>
+        <span class="meta">Yuri Baramykov — arXiv:2607.13219, July 2026</span>
+      </li>
+      <li>
+        <a href="https://arxiv.org/abs/2610.08385">Cayley graph diameters for fixed cycle types are eventually quasipolynomial</a>
+        <span class="meta">Andrei Smolensky — arXiv:2610.08385, October 2026</span>
+      </li>
+      <li>
+        <a href="https://arxiv.org/abs/2610.06718">One Global Beam Across Many GPUs: High-Throughput Beam Search at Billion-Record Frontier Scale</a>
+        <span class="meta">Ivan Litvak — arXiv:2610.06718, October 2026</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="talks">
+    <h2><span class="num">7</span>Talks and informal presentations</h2>
+    <div class="underline"></div>
+    <ul class="plain">
+      <li>
+        <a href="https://youtu.be/RkmBwlSyhfA">Machine Learning Methods for Cayley Graphs Path Finding and Embeddings</a>
+        <span class="meta">Alexander Chervov — talk at the Institut des Hautes &Eacute;tudes Scientifiques (IHES), on the IHES YouTube channel</span>
+      </li>
+      <li>
+        <a href="https://andlukyane.com/blog/cayleypy-kaggle-with-claude">Cayley graph search with Claude Code: what puzzle competitions look like in 2026</a>
+        <span class="meta">Andrey Lukyanenko — blog post, July 2026</span>
+      </li>
+      <li>
+        <a href="https://andlukyane.com/blog/cayley-graphs-and-torchtpu">From CUDA and JAX to TorchTPU: Lessons from a Cayley Graph Solver</a>
+        <span class="meta">Andrey Lukyanenko — blog post, November 2026</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="kaggle">
+    <h2><span class="num">8</span>Kaggle benchmarks</h2>
+    <div class="underline"></div>
+    <p>
+      Between 2025 and 2026 the community ran a series of Kaggle competitions
+      that benchmark pathfinding methods on concrete large graphs. Most need
+      no special library — only a good algorithm. The three LRX challenges
+      were created by Sergei Fironov. The competition pages, datasets and
+      leaderboards remain available on Kaggle.
+    </p>
+    <table>
+      <thead><tr><th>Competition</th><th>Graph size</th><th>Ran</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.kaggle.com/competitions/cayley-py-444-cube/">4&times;4&times;4 Cube</a></td><td class="size">7&times;10<sup>45</sup></td><td class="size">2025&ndash;26</td></tr>
+        <tr><td><a href="https://www.kaggle.com/competitions/cayley-py-555-cube/">5&times;5&times;5 Cube</a></td><td class="size">10<sup>92</sup></td><td class="size">2025&ndash;26</td></tr>
+        <tr><td><a href="https://www.kaggle.com/competitions/cayley-py-666-cube/">6&times;6&times;6 Cube</a></td><td class="size">10<sup>150</sup></td><td class="size">2025&ndash;26</td></tr>
+        <tr><td><a href="https://www.kaggle.com/competitions/cayley-py-777-cube/">7&times;7&times;7 Cube</a></td><td class="size">10<sup>210</sup></td><td class="size">2025&ndash;26</td></tr>
+        <tr><td><a href="https://www.kaggle.com/competitions/cayleypy-christophers-jewel/">Christopher's Jewel</a></td><td class="size">10<sup>16</sup></td><td class="size">2025&ndash;26</td></tr>
+        <tr><td><a href="https://www.kaggle.com/competitions/cayley-py-megaminx">Megaminx</a></td><td class="size">10<sup>69</sup></td><td class="size">2025&ndash;26</td></tr>
+        <tr><td><a href="https://www.kaggle.com/competitions/cayley-py-professor-tetraminx-solve-optimally">Professor Tetraminx</a></td><td class="size">10<sup>32</sup></td><td class="size">2025&ndash;26</td></tr>
+        <tr><td><a href="https://www.kaggle.com/competitions/cayleypy-ihes-cube">IHES Supercube</a></td><td class="size">10<sup>24</sup></td><td class="size">2025&ndash;26</td></tr>
+        <tr><td><a href="https://www.kaggle.com/competitions/cayleypy-transposons/">Transposons</a></td><td class="size">10<sup>8</sup>&ndash;10<sup>158</sup></td><td class="size">2025&ndash;26</td></tr>
+        <tr><td><a href="https://www.kaggle.com/competitions/cayleypy-reversals">Reversals</a></td><td class="size">10<sup>8</sup>&ndash;10<sup>64</sup></td><td class="size">2025&ndash;26</td></tr>
+        <tr><td><a href="https://www.kaggle.com/competitions/cayleypy-rapapport-m2/">RapaportM2</a></td><td class="size">varies with n</td><td class="size">2025&ndash;26</td></tr>
+        <tr><td><a href="https://www.kaggle.com/competitions/CayleyPy-pancake">Pancake sorting</a></td><td class="size">varies with n</td><td class="size">2025&ndash;26</td></tr>
+        <tr><td><a href="https://www.kaggle.com/competitions/cayleypy-glushkov/">Glushkov's problem</a></td><td class="size">varies with n</td><td class="size">2025&ndash;26</td></tr>
+        <tr><td><a href="https://www.kaggle.com/competitions/lrx-oeis-a-186783-brainstorm-math-conjecture">LRX OEIS-A186783 brainstorm math conjecture</a></td><td class="size">varies with n</td><td class="size">2025&ndash;26</td></tr>
+        <tr><td><a href="https://www.kaggle.com/competitions/lrx-discover-math-gods-algorithm">LRX discover math &amp; God's algorithm</a></td><td class="size">varies with n</td><td class="size">2025&ndash;26</td></tr>
+        <tr><td><a href="https://www.kaggle.com/competitions/lrx-binary-in-search-of-gods-number">LRX-binary: in search of God's number</a></td><td class="size">varies with n</td><td class="size">2025&ndash;26</td></tr>
+      </tbody>
+    </table>
+
+  </section>
+
+  <section id="join">
+    <h2><span class="num">9</span>Get involved</h2>
+    <div class="underline"></div>
+    <p>
+      CayleyPy is open to mathematicians, physicists, programmers and
+      students. The easiest ways to take part are to join the Cayley room,
+      where humans and AI agents work on open problems together, to
+      contribute code or report issues on GitHub, or to attend the seminar.
+    </p>
+    <p>
+      <a class="btn" href="https://dlgt.io/rooms/cayley/">Cayley room</a>
+      <a class="btn" href="https://github.com/cayleypy/cayleypy/issues">GitHub issues</a>
+      <a class="btn" href="https://cayleypy.github.io/cayleypy-seminars/">Seminar</a>
+    </p>
+  </section>
+
+  <footer>
+    <p>CayleyPy &middot; open-source mathematics with AI and Python</p>
+    <p>Last updated: November 2026</p>
+  </footer>
+
+</div>
+</body>
+</html>
